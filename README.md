@@ -3,7 +3,7 @@ Inkwell 7.53 for the Mac mini (Apple Silicon)
 
 WHAT IS HERE
 ------------
-- Releases: the ready-made 7.53 app, built by GitHub from this kit ("Inkwell 7.53 for Mac"; take the
+- Releases: the ready-made 7.53 app, built by GitHub from this kit (the newest "Inkwell 7.53 for Mac"; take the
   AppleSilicon .dmg). Open it, drag Inkwell into Applications, and follow "READ ME FIRST - MAC MINI.txt".
 - builds/: the ready-made 7.52 Mac app, made in October (unzip, drag Inkwell.app to Applications).
   A 7.53 zip was not made here this time; the release above is 7.53.
@@ -19,6 +19,8 @@ version is running.
 
 New in 7.53: the sticky notes gain four papers, Clavis's Hydrangea, Orchid, Lilac grey and Wisteria,
 each with its own deep night; Gilt's night is now Clavis's champagne taupe. The other papers are
-unchanged. Also the corrector's Stage G8 (commas and tense). See INKWELL_HANDOFF_v7p53.txt.
+unchanged. Also the corrector's Stage G8 (commas and tense). The Mac app: one Inkwell in the Dock
+(the companion server showed as a second one since 7.50), and the true 3D wax seal as its icon, round
+and at its full size on macOS 26. See INKWELL_HANDOFF_v7p53.txt.
 
 The Mac mini runs the stronger writing models and, from 7.43, serves Inkwell itself to an iPhone or iPad on the home Wi-Fi (Studio, Engine, Share).

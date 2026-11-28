@@ -111,8 +111,13 @@ jobs:
           extra=""
           [ -f scriba_v729.html ] && extra="$extra --add-data scriba_v729.html:."
           [ -f fontes_v729.html ] && extra="$extra --add-data fontes_v729.html:."
+          # 7.53: no --argv-emulation. With it, every run of the app's program asks macOS for its
+          # Apple events (PyInstaller's bootloader), and so becomes an app with a Dock icon: the
+          # companion server, which runs the same program with --inkwell-engine, put a second
+          # Inkwell in the Dock. Documents opened with Inkwell reach the app's own delegate instead
+          # (application:openFiles:, _install_open_files in inkwell_app.py), at launch too.
           python -m PyInstaller --noconfirm --clean --windowed --onedir --name Inkwell \
-            --icon inkwell.icns --osx-bundle-identifier studio.inkwell.desk --argv-emulation \
+            --icon inkwell.icns --osx-bundle-identifier studio.inkwell.desk \
             --runtime-hook "../$MAC_DIR/build/quiet_console.py" \
             --add-data "Inkwell.html:." --add-data "vendor:vendor" --add-data "bin:bin" \
             --add-data "server.py:." --add-data "inkwell.png:." --add-data "inkwell.icns:." $extra \
