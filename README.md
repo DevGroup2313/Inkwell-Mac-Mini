@@ -1,10 +1,12 @@
-Inkwell 7.52 for the Mac mini (Apple Silicon)
+Inkwell 7.53 for the Mac mini (Apple Silicon)
 =============================================
 
 WHAT IS HERE
 ------------
-- builds/: the ready-made 7.52 Mac app for the Mac mini (unzip, drag Inkwell.app to Applications). Download it and follow
-  "READ ME FIRST - MAC MINI.txt".
+- Releases: the ready-made 7.53 app, built by GitHub from this kit ("Inkwell 7.53 for Mac"; take the
+  AppleSilicon .dmg). Open it, drag Inkwell into Applications, and follow "READ ME FIRST - MAC MINI.txt".
+- builds/: the ready-made 7.52 Mac app, made in October (unzip, drag Inkwell.app to Applications).
+  A 7.53 zip was not made here this time; the release above is 7.53.
 - The build kit: the same files GitHub Actions builds from
   (.github/workflows/build-mac.yml). A push to main builds again
   and publishes the result as a release of this repository.
@@ -12,7 +14,11 @@ WHAT IS HERE
 - INKWELL_HANDOFF_v7p*.txt: the notes from each version, newest last.
 - LICENCE.txt: all rights reserved; no licence is granted.
 
-Look for "v7.52" beside the date at the top of Inkwell to know this
+Look for "v7.53" beside the date at the top of Inkwell to know this
 version is running.
+
+New in 7.53: the sticky notes gain four papers, Clavis's Hydrangea, Orchid, Lilac grey and Wisteria,
+each with its own deep night; Gilt's night is now Clavis's champagne taupe. The other papers are
+unchanged. Also the corrector's Stage G8 (commas and tense). See INKWELL_HANDOFF_v7p53.txt.
 
 The Mac mini runs the stronger writing models and, from 7.43, serves Inkwell itself to an iPhone or iPad on the home Wi-Fi (Studio, Engine, Share).
