@@ -107,10 +107,10 @@ Inkwell-Windows. No zips or packages under builds/ were made here.
 
 NOT DONE YET
 ------------
-- The private source (the "inkwell" branch of DevGroup2313/Offline-pro and
-  its 7.53 branch) does not carry this change yet. Carry server.py, the two
-  workflows and the version into it before a kit is made from it again, or
-  the next version loses the newer engine and the pins.
+- The source carries the same change on its branch
+  claude/tender-fermat-3f415n, pushed with [skip ci], since its own builds
+  would only repeat these. Its "inkwell" branch moves to 7.54 at the
+  writer's word.
 - The writing model is unchanged (Qwen3 4B Instruct 2507). A newer model
   is offered only after the same measurement as in
   INKWELL_HANDOFF_v7p34.txt (learner sentences, correct sentences,
