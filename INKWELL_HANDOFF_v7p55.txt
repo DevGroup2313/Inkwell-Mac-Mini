@@ -1,0 +1,98 @@
+INKWELL v7.55: HANDOFF NOTES
+============================
+Date: 25 December 2026. Read INKWELL_HANDOFF_v7p54.txt and the earlier
+notes for everything before, and for the standing notes (the keys, the
+private source, the measurement data, yabban-maker/inkwell-fire).
+
+7.55 was committed on the branch claude/tender-fermat-3f415n of
+Inkwell-Mac-Mini, Inwell-Mac-Intel and Inkwell-Windows, made from 7.54.
+Only the computer apps change: the Fire, iPhone, iPad and web packages
+stay 7.53.
+
+WHY 7.55
+--------
+The owner's words of 25 December 2026, on the Mac install: "I also don't
+like the extra steps that is added to Inkwell's install on my macs. I
+have to double click a disk image thing and then drag the app to the
+applications and then delete the package and so forth, its too much and
+entirely unlike the simple and seamless downloads and installs of the
+other apps."
+
+On the window (24 and 25 December 2026): "I also want the app's windows
+to remember the last size that it was set at on my devices and reopen to
+that same size the same way it is done on Ingenium and Phaistos" and
+"Carpe Diem, Inkwell and the Forge's windows still do not fill the screen
+and remember the last size that I previously had it at before closing."
+
+On the icons (24 December 2026): "I only want the logo to shown with
+nothing around it or shrinking, please make the fix for those apps and
+all of my other apps".
+
+On the doors (25 December 2026): "I really like the new previews for all
+the apps' introduction door. Please build them into Carpe Diem, the Forge
+and Inkwell".
+
+WHAT CHANGED
+------------
+1. The Mac download is a plain zip (both Mac repositories,
+   .github/workflows/build-mac.yml and its copy as text).
+   - "Make the disk image" (hdiutil) is gone. ditto packs Inkwell.app
+     into Inkwell-<version>-Mac-<AppleSilicon|Intel>.zip; the step then
+     opens the zip again and checks the app is whole and its seal good.
+   - Each build keeps its own release, mac-build-N, as before. The
+     newest build is also put under one tag that never changes,
+     inkwell-mac ("Inkwell for Mac (the newest)"), as
+     Inkwell-Mac-AppleSilicon.zip and Inkwell-Mac-Intel.zip, so one link
+     always gives the newest Inkwell.
+   - A step before packing takes away the icon file and the Finder flag
+     a test opening on GitHub's Mac (macOS 26) leaves in the bundle, and
+     re-seals the app if its seal is not whole; the zip is checked to
+     carry no such file. This follows the Forge's build 668.
+2. inkwell_app.py (Mac: Inkwell-Mac and "Build on this Mac (Python)" in
+   both Mac repositories; Windows: Inkwell-Windows).
+   - LAUNCHER_BUILD 7.55.
+   - _window_file, _window_start, _window_keep: the recipe of Carpe Diem
+     (build 1113) and the Forge (667). window.json sits beside the web
+     view's storage (~/Library/Application Support/Inkwell/window.json on
+     a Mac, %LOCALAPPDATA%\Inkwell\window.json on Windows). The window
+     opens at the size it was left at, cut to the screen if smaller, and
+     the first time at 86 per cent of the screen (never smaller than the
+     old 1180x820, never larger than the screen). The size is kept 0.8 s
+     after a resize and as the window closes; the title bar's difference
+     is measured as it first shows and taken off; a minimised window is
+     never kept. The log says "window: opens at WxH (why)".
+   - Mac only: _has_custom_icon reads the Finder flag (kHasCustomIcon,
+     0x0400) and the icon file's resource fork. give_bundle_its_seal now
+     asks it, in place of "the file Icon\r exists", so a copy that
+     carries the file without the flag gives itself its seal again.
+3. web/Inkwell.html (and the copy in "Build on this Mac (Python)"):
+   BUILD 7.55 and the introduction door of the third design (door_v3),
+   from carpe-diem-gift/source/door_v3 (ink_blocks()). It fills the whole
+   window by Day and by Night; its script moves the door's own parts
+   (the theme keys, Open the desk, New document, the tour, the switch),
+   so nothing they do is lost. One fix in door_v3's ink_look.css: the
+   page's own shine on Open the desk (.primary:after) showed as a pale
+   wedge beside the emblem, because the door's keys reset their overflow;
+   the primary key clips again.
+4. README.md, READ ME FIRST (Mac).txt (both), READ ME FIRST - MAC MINI.txt
+   and the Windows README: the zip in place of the disk image, and 7.55.
+
+CHECKED HERE
+------------
+- The window code, run with a stand-in window: 86 per cent of a 16-inch
+  screen the first time (1486x960 of 1728x1117), a resize kept with the
+  title bar taken off, the next start at that size, a size from a larger
+  screen cut to this one, a resize just before closing kept.
+- The door in Chromium at 1728x1117, 1280x800 and 390x844, by Day and by
+  Night: shown over the whole window, its three keys, the emblem, the
+  theme followed, no sideways scroll, 7.55 shown.
+- Not checked here: the Mac and Windows builds themselves (they run on
+  this push), the icon on a real Mac, the window on a real Mac or PC.
+
+WHERE TO FIND THE NEW APP
+-------------------------
+- Mac mini (Apple silicon): the release "Inkwell for Mac (the newest)"
+  of Inkwell-Mac-Mini, Inkwell-Mac-AppleSilicon.zip.
+- Intel Mac: the same release of Inwell-Mac-Intel, Inkwell-Mac-Intel.zip.
+- Windows: the newest "Inkwell 7.55 for Windows" release of
+  Inkwell-Windows.

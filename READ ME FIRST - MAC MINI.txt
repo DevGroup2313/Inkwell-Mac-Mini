@@ -1,5 +1,24 @@
-INKWELL 7.54 FOR THE MAC MINI (APPLE SILICON, 16 GB)
+FROM 7.55: Inkwell for Mac comes as a plain zip, as the other apps do, no longer as a disk image.
+Download Inkwell-Mac-AppleSilicon.zip from the release "Inkwell for Mac (the newest)"; the browser
+opens it by itself, and Inkwell.app is ready to open or to drag onto Applications. Where the steps
+below speak of the .dmg and its disk, take the zip and Inkwell.app instead.
+
+INKWELL 7.55 FOR THE MAC MINI (APPLE SILICON, 16 GB)
 ====================================================
+
+NEW IN 7.55
+-----------
+- A plain zip, as the other apps have, in place of the disk image: the
+  browser opens it and Inkwell.app is ready. No disk to open, drag from
+  or put away.
+- The window opens at the size it was left at (cut to the screen if
+  that screen is smaller), and the first time at most of the screen.
+- The seal shows full size on the Desktop and in the Dock, with no grey
+  square: the app now checks the Finder flag of its icon, not only the
+  icon file.
+- The introduction door of the third design, the owner's choice, fills
+  the whole window by Day and by Night.
+  See INKWELL_HANDOFF_v7p55.txt.
 
 NEW IN 7.54
 -----------
@@ -183,7 +202,7 @@ PART A. INSTALL
    installer; your documents are never on it. From 7.38, Inkwell puts it
    away by itself when you open Inkwell from Applications. To put it away
    by hand: right-click it on the Desktop and choose Eject.
-4. Look for "v7.54" beside the date at the top. If your documents are not
+4. Look for "v7.55" beside the date at the top. If your documents are not
    there: File, Import library, and choose the file from step 1.
 
 

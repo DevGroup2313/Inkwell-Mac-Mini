@@ -37,7 +37,7 @@ MIN_HEIGHT = 560
 ACCENT_BLUE = "#1F4F68"   # the Inkwell sigil blue
 
 # Build marker of this launcher, reported to the page by host_info().
-LAUNCHER_BUILD = "7.54"
+LAUNCHER_BUILD = "7.55"
 
 
 # ---------------------------------------------------------------------------
@@ -2129,6 +2129,138 @@ def _read_html_text(path):
         return None
 
 
+# 7.55: the window opens at the size it was left at, as Carpe Diem (build 1113), the Forge (667) and Ingenium keep it.
+# The owner's words (24 December 2026): "I also want the app's windows to remember the last size that it was set at on my
+# devices and reopen to that same size the same way it is done on Ingenium and Phaistos, please make the fix and apply that
+# same recipe to the other apps such as Carpe Diem, the Forge, Lakay, Lares and etc,. because their windows always open up
+# small and I have to constantly resize it"; and again (25 December 2026): "Also, Carpe Diem, Inkwell and the Forge's windows
+# still do not fill the screen and remember the last size that I previously had it at before closing."
+# window.json sits in Inkwell's own folder, beside the web view's storage; with no size kept yet, most of the screen.
+_WINDOW_SIZE = {}   # the main window's size: as asked for at this start, then as last kept
+
+
+def _window_file():
+    """window.json, in Inkwell's own folder, beside the web view's storage."""
+    try:
+        d = storage_dir()
+        return os.path.join(os.path.dirname(d), "window.json") if d else None
+    except Exception:
+        return None
+
+
+def _window_start(webview):
+    """The main window's first size: as it was last left, cut to the screen if the screen is smaller; else most of the
+    screen it opens on (86 per cent of it, never smaller than the first size of before, never larger than the screen)."""
+    import json
+    w = h = 0
+    why = "no size kept yet: most of the screen"
+    try:
+        p = _window_file()
+        if p and os.path.isfile(p):
+            with open(p, encoding="utf-8") as fh:
+                o = json.load(fh)
+            w, h = int(o.get("w", 0)), int(o.get("h", 0))
+            if w >= MIN_WIDTH and h >= MIN_HEIGHT:
+                why = "the size it was left at"
+                try:  # a size left on a larger display still fits this one
+                    sc = webview.screens[0]
+                    if w > int(sc.width) or h > int(sc.height):
+                        w, h = min(w, int(sc.width)), min(h, int(sc.height))
+                        why = "the size it was left at, cut to this screen"
+                except Exception:
+                    pass
+            else:
+                w = h = 0
+    except Exception:
+        w = h = 0
+        log_problem("window: the size it was left at could not be read (%s)" % (sys.exc_info()[1],))
+    if not w:
+        try:
+            sc = webview.screens[0]
+            w = min(int(sc.width), max(DEFAULT_WIDTH, int(sc.width * 0.86)))
+            h = min(int(sc.height), max(DEFAULT_HEIGHT, int(sc.height * 0.86)))
+        except Exception:
+            w, h, why = DEFAULT_WIDTH, DEFAULT_HEIGHT, "no screen to measure: the first size of before"
+    _WINDOW_SIZE.update(w=w, h=h, start=(w, h))
+    log_problem("window: opens at %dx%d (%s)" % (w, h, why))
+    return w, h
+
+
+def _window_keep(window, start=None):
+    """Keeps the main window's size in window.json, a moment after it last changed, and as it closes.
+
+    The size is kept as it is asked for at the next start. On a Mac the size a window reports may take in its title bar,
+    which the size it is opened at does not, so the difference seen as it first shows is taken off; else it would grow at
+    every start. A window put away in the Dock is never kept."""
+    import json, threading, time
+    st = {"t": None, "dw": 0, "dh": 0, "last": None, "lock": threading.Lock()}
+
+    def measure():
+        try:
+            if not start or not window.events.shown.wait(20):
+                return
+            time.sleep(0.6)
+            dw, dh = int(window.width) - int(start[0]), int(window.height) - int(start[1])
+            st["dw"], st["dh"] = (dw if 0 <= dw <= 80 else 0), (dh if 0 <= dh <= 80 else 0)
+        except Exception:
+            pass
+    threading.Thread(target=measure, name="window-measure", daemon=True).start()
+
+    def write(w, h):
+        p = _window_file()
+        w, h = int(w) - st["dw"], int(h) - st["dh"]
+        if not p or w < MIN_WIDTH or h < MIN_HEIGHT:   # a minimised window is never kept
+            return
+        try:
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            tmp = p + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as fh:
+                json.dump({"w": w, "h": h}, fh)
+            os.replace(tmp, p)
+            _WINDOW_SIZE.update(w=w, h=h)
+        except Exception:
+            log_problem("window: its size could not be kept in %r (%s)" % (p, sys.exc_info()[1]))
+
+    def save():
+        try:
+            write(window.width, window.height)
+        except Exception:
+            pass
+
+    def on_resized(*a, **_k):
+        try:
+            if len(a) >= 2:
+                st["last"] = (int(a[0]), int(a[1]))
+        except Exception:
+            pass
+        with st["lock"]:
+            if st["t"]:
+                st["t"].cancel()
+            st["t"] = threading.Timer(0.8, save)
+            st["t"].daemon = True
+            st["t"].start()
+
+    def on_closing(*_a, **_k):
+        # the size the last resize reported: asking the window for its size here could wait on the thread closing it
+        with st["lock"]:
+            pending = st["t"] is not None and st["t"].is_alive()
+            if st["t"]:
+                st["t"].cancel()
+        if pending and st["last"]:
+            try:
+                write(*st["last"])
+            except Exception:
+                pass
+    try:
+        window.events.resized += on_resized
+    except Exception:
+        log_problem("window: this web view reports no resizing; its size is not remembered")
+    try:
+        window.events.closing += on_closing
+    except Exception:
+        pass
+
+
 def _make_window(webview, api, app_url, app_html_path):
     """The main window, in one place so its creation can be guarded.
 
@@ -2144,9 +2276,10 @@ def _make_window(webview, api, app_url, app_html_path):
     itself if the page does not confirm its start, so a bad road can never
     strand the window again.
     """
+    _w, _h = _window_start(webview)   # 7.55: as it was left, else most of the screen
     common = dict(
-        width=DEFAULT_WIDTH,
-        height=DEFAULT_HEIGHT,
+        width=_w,
+        height=_h,
         min_size=(MIN_WIDTH, MIN_HEIGHT),
         background_color=ACCENT_BLUE,
         confirm_close=False,
@@ -2360,6 +2493,32 @@ def show_seal_in_dock(picture="inkwell.png"):
         log_problem("mac: dock seal", sys.exc_info())
 
 
+def _has_custom_icon(path):
+    """7.55: True only when Finder really shows a custom icon for the folder at path (the app, or a copy of it): its Finder
+    information carries the custom-icon flag (kHasCustomIcon, 0x0400) and its file "Icon\\r" holds the picture in its
+    resource fork. Before 7.55 the file "Icon\\r" alone was taken for the icon, as the Forge did before its build 668, where
+    GitHub's Mac build, opening the app on macOS 26 to test it, left that file in the download without the flag, so the app
+    never gave itself its seal and macOS showed the shrunk icon in its grey square. The owner's words (25 December 2026), of
+    the Forge and Clavis: "The Forge and Clavis's apps logos are still shrunken and have the white greyish sqaure around them
+    on my mac's desktop and dock, please remove it"; and of all the apps (24 December 2026): "I only want the logo to shown
+    with nothing around it or shrinking, please make the fix for those apps and all of my other apps"."""
+    try:
+        import ctypes, ctypes.util
+        libc = ctypes.CDLL(ctypes.util.find_library("c"), use_errno=True)
+        libc.getxattr.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_uint32, ctypes.c_int]
+        libc.getxattr.restype = ctypes.c_ssize_t
+        buf = ctypes.create_string_buffer(32)
+        n = libc.getxattr(os.fsencode(path), b"com.apple.FinderInfo", buf, 32, 0, 0)
+        if n < 10 or not (((buf.raw[8] << 8) | buf.raw[9]) & 0x0400):
+            return False
+        icon = os.path.join(path, "Icon\r")
+        if not os.path.isfile(icon):
+            return False
+        return libc.getxattr(os.fsencode(icon), b"com.apple.ResourceFork", None, 0, 0, 0) > 0
+    except Exception:
+        return False
+
+
 def give_bundle_its_seal(picture="inkwell.icns"):
     """On macOS 26 and later, the app gives its own bundle the round seal as its
     custom icon, once for each copy (a new build arrives without one), after
@@ -2386,7 +2545,7 @@ def give_bundle_its_seal(picture="inkwell.icns"):
         img = NSImage.alloc().initWithContentsOfFile_(pic)
         if img is None:
             return
-        if os.access(bundle, os.W_OK) and not os.path.exists(os.path.join(bundle, "Icon\r")):
+        if os.access(bundle, os.W_OK) and not _has_custom_icon(bundle):
             ok = NSWorkspace.sharedWorkspace().setIcon_forFile_options_(img, bundle, 0)
             log_problem("mac: the seal was %s as this copy's own icon (%s)" % ("given" if ok else "refused", bundle))
         _seal_shortcuts(bundle, img)
@@ -2598,6 +2757,10 @@ def main():
     _install_open_files(api)
     try:
         window = _make_window(webview, api, app_url, app_html)
+        try:
+            _window_keep(window, _WINDOW_SIZE.get("start"))   # 7.55: its size kept for the next start
+        except Exception:
+            log_problem("window: its size will not be kept this time", sys.exc_info())
     except BaseException:
         # Creating the window can fail on its own, before start() is reached.
         log_problem("create_window failed", sys.exc_info())
