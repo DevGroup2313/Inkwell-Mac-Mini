@@ -1,15 +1,15 @@
-Inkwell 7.55 for the Mac mini (Apple Silicon)
+Inkwell 7.56 for the Mac mini (Apple Silicon)
 =============================================
 
 WHAT IS HERE
 ------------
-- Releases: the ready-made 7.55 app, built by GitHub from this kit. From 7.55 it is a plain zip, as the other apps
+- Releases: the ready-made 7.56 app, built by GitHub from this kit. From 7.55 it is a plain zip, as the other apps
   have, no longer a disk image: the release "Inkwell for Mac (the newest)" (tag inkwell-mac) always holds the newest,
   Inkwell-Mac-AppleSilicon.zip for M1 and later and Inkwell-Mac-Intel.zip for Intel Macs, and each build keeps its own
-  release too ("Inkwell 7.55 for Mac (build N)"). The browser opens the zip by itself; open Inkwell.app (or put it in
+  release too ("Inkwell 7.56 for Mac (build N)"). The browser opens the zip by itself; open Inkwell.app (or put it in
   Applications first, replacing the old one), and follow "READ ME FIRST - MAC MINI.txt" for the first open.
 - builds/: the ready-made 7.52 Mac app, made in October (unzip, drag Inkwell.app to Applications).
-  No zip was put under builds/ here this time; the release above is 7.55.
+  No zip was put under builds/ here this time; the release above is 7.56.
 - The build kit: the same files GitHub Actions builds from
   (.github/workflows/build-mac.yml). A push to main builds again
   and publishes the result as a release of this repository.
