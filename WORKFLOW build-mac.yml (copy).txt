@@ -237,7 +237,7 @@ jobs:
       - name: Keep the zip with this run
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
         with:
-          name: Inkwell-Mac-${{ matrix.arch }}
+          name: inkwell-mac-${{ matrix.arch == 'arm64' && 'apple-silicon' || 'intel' }}
           path: ${{ env.PKG_NAME }}
           if-no-files-found: error
 
@@ -247,14 +247,28 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
+          # 7.57, the owner's rule of 29 December 2026 ("Every app downloads the same way"): the newest build for each device is
+          # the release marked the latest, named "Inkwell <version> for <device> (<date>)", with its install steps in its notes, under a
+          # tag that never changes (so one link always gives the newest); each build also keeps its own release; this page's
+          # summary gives the direct link and the Releases page.
+          day="$(date -u '+%e %B %Y' | sed 's/^ *//')"
           tag="mac-build-${{ github.run_number }}"
-          title="Inkwell ${INKWELL_VERSION} for Mac (build ${{ github.run_number }})"
+          title="Inkwell ${INKWELL_VERSION} for Mac, build ${{ github.run_number }} (${day})"
           notes="Download the zip for your Mac under Assets: AppleSilicon for M1 and later, Intel for older Macs. Your browser opens it by itself; Inkwell.app is then ready to open (put it in Applications to keep it there). Python is not needed. The app is not signed with a paid Apple certificate, so the first time macOS refuses to open it: open System Settings, Privacy & Security, and press Open Anyway beside Inkwell. Built from commit ${{ github.sha }}."
           gh release create "$tag" "$PKG_NAME" --target "${{ github.sha }}" --title "$title" --notes "$notes" 2>/dev/null \
             || gh release upload "$tag" "$PKG_NAME" --clobber
-          # 7.55: the newest build also under one tag that never changes, so one link always gives the newest Inkwell
           latest="inkwell-mac"
-          lnotes="The newest Inkwell for Mac (${INKWELL_VERSION}, build ${{ github.run_number }}): Inkwell-Mac-AppleSilicon.zip for M1 and later, Inkwell-Mac-Intel.zip for older Macs. Every build also keeps its own release, mac-build-N."
-          gh release create "$latest" "$PKG_LATEST" --target "${{ github.sha }}" --title "Inkwell for Mac (the newest)" --notes "$lnotes" 2>/dev/null \
+          ltitle="Inkwell ${INKWELL_VERSION} for Mac (${day})"
+          lnotes="The newest Inkwell for Mac, ${INKWELL_VERSION} (build ${{ github.run_number }}): Inkwell-Mac-AppleSilicon.zip for Apple silicon (M1 and later), Inkwell-Mac-Intel.zip for Intel Macs. ${notes} Every build also keeps its own release (mac-build-N)."
+          gh release create "$latest" "$PKG_LATEST" --target "${{ github.sha }}" --title "$ltitle" --notes "$lnotes" 2>/dev/null \
             || gh release upload "$latest" "$PKG_LATEST" --clobber
-          gh release edit "$latest" --notes "$lnotes" 2>/dev/null || true
+          gh release edit "$latest" --title "$ltitle" --notes "$lnotes"
+          rid="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${latest}" --jq .id)"
+          gh api -X PATCH "repos/${GITHUB_REPOSITORY}/releases/${rid}" -f make_latest=true >/dev/null
+          {
+            echo "### Inkwell ${INKWELL_VERSION} for Mac, ${{ matrix.arch == 'arm64' && 'Apple silicon' || 'Intel' }} (${day})"
+            echo "- Download the newest: [${PKG_LATEST}](https://github.com/${GITHUB_REPOSITORY}/releases/download/${latest}/${PKG_LATEST}) (the release \"${ltitle}\", marked the latest)"
+            echo "- This build's own release: [${title}](https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag})"
+            echo "- Every build: [the Releases page](https://github.com/${GITHUB_REPOSITORY}/releases)"
+            echo "- Under Artifacts on this page: inkwell-mac-${{ matrix.arch == 'arm64' && 'apple-silicon' || 'intel' }}"
+          } >> "$GITHUB_STEP_SUMMARY"
