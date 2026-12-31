@@ -5,6 +5,11 @@ build", CLAUDE.md). The release that makes a build writes each row's new build h
 the build is not complete while it waits. Inkwell's source is private (DevGroup2313/Offline-pro, branch claude/tender-fermat-3f415n);
 each device repository builds from its own copy of the page.
 
+Main follows every release (the owner's word, 31 December 2026, asked whether main should follow each Inkwell release as
+Ingenium's does: "Merge Inkwell main"). After a release is pushed, each of the four repositories' main becomes a merge of the
+release branch whose files are the branch's exactly, marked [skip ci] so that no build starts; GitHub shows main on the front page,
+which then opens with the download links. A change made on main alone is first brought into the branch, never lost.
+
 | Edition | Where it lives | Devices | Build | Made by | Checked by |
 | --- | --- | --- | --- | --- | --- |
 | Inkwell for Mac | Inkwell-Mac-Mini: `web/Inkwell.html` and `Build on this Mac (Python)/`; the release tagged `inkwell-mac` (Inkwell-Mac-AppleSilicon.zip, Inkwell-Mac-Intel.zip), marked the latest | Mac (Apple silicon and Intel) | 7.57 (31 December 2026) | the page from the source's `tools/make757.py`; `.github/workflows/build-mac.yml` | the source's `tools/checks757/` on the page; the workflow's own test of the app; each file downloaded from the release |
