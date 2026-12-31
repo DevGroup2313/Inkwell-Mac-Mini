@@ -53,22 +53,21 @@ PART A. INSTALL (OR UPDATE) INKWELL
 -----------------------------------
 1. If an older Inkwell opens: File, Export library, and keep the file.
    (Your documents also stay in ~/Library/Application Support/Inkwell.)
-2. Download the disk image from the GitHub release "Inkwell 7.39 for Mac
-   (build N)", under Assets:
-     Inkwell-7.39-Mac-AppleSilicon.dmg   for M1, M2, M3, M4 and later
-                                         (your Mac mini)
-     Inkwell-7.39-Mac-Intel.dmg          for Intel Macs (your 2019 MacBook Pro)
+2. Download the zip from the GitHub release "Inkwell for Mac (the newest)"
+   (from 7.55 a plain zip, no longer a disk image), under Assets:
+     Inkwell-Mac-AppleSilicon.zip   for M1, M2, M3, M4 and later
+                                    (your Mac mini)
+     Inkwell-Mac-Intel.zip          for Intel Macs (your 2019 MacBook Pro)
    Not sure? Apple menu, About This Mac: "Chip" means Apple Silicon,
    "Processor ... Intel" means Intel.
-3. Open the .dmg. Drag Inkwell onto Applications. If asked, Replace.
+3. The browser opens the zip by itself and Inkwell.app is in Downloads.
+   Drag it onto Applications (if asked, Replace), or open it where it is.
 4. Open Inkwell from Applications. The first time, macOS refuses ("Apple
    could not verify..."), because the app is not signed with a paid Apple
    certificate. Then: System Settings, Privacy & Security, scroll down,
    press "Open Anyway" beside Inkwell, and confirm. Only once.
-   The disk "Inkwell" that the .dmg put on your Desktop is only the
-   installer; your documents are never on it. From 7.38, Inkwell puts it
-   away by itself when you open Inkwell from Applications. To put it away
-   by hand: right-click it on the Desktop and choose Eject.
+   (Before 7.55 Inkwell came as a disk image, and its disk "Inkwell" on
+   the Desktop was only the installer; a zip leaves no disk to put away.)
 5. Look for "v7.39" beside the date at the top. If your documents are not
    there: File, Import library, and pick the file from step 1.
 6. Scriba: the first time you press Record, macOS asks for the microphone;

@@ -1,5 +1,71 @@
-INKWELL 7.52 FOR THE MAC MINI (APPLE SILICON, 16 GB)
+FROM 7.55: Inkwell for Mac comes as a plain zip, as the other apps do, no longer as a disk image.
+Download Inkwell-Mac-AppleSilicon.zip from the release marked the latest, "Inkwell <version> for Mac (<date>)"; the browser
+opens it by itself, and Inkwell.app is ready to open or to drag onto Applications. Where the steps
+below speak of the .dmg and its disk, take the zip and Inkwell.app instead.
+
+INKWELL 7.57 FOR THE MAC MINI (APPLE SILICON, 16 GB)
 ====================================================
+
+NEW IN 7.57
+Tabula no longer flashes a pale band at the foot of the page while you type, by Day or by Night; its sheets follow a
+change of theme at once, and the line above the page is easier to read by Day. The Guide's "This copy" says again that
+the text is the author's (from 7.54 to 7.56 it said the text had been changed, because those pages were changed after
+their fingerprint was written).
+
+NEW IN 7.56
+Inkwell has its own Author Studio, at the head of the Studio menu. Point at any
+part of the top bar or the desk and change its words, its place or its look; every
+change can be taken back, and versions can be kept. Your documents, their words and
+the suggestions are never changed by it.
+
+NEW IN 7.55
+-----------
+- A plain zip, as the other apps have, in place of the disk image: the
+  browser opens it and Inkwell.app is ready. No disk to open, drag from
+  or put away.
+- The window opens at the size it was left at (cut to the screen if
+  that screen is smaller), and the first time at most of the screen.
+- The seal shows full size on the Desktop and in the Dock, with no grey
+  square: the app now checks the Finder flag of its icon, not only the
+  icon file.
+- The introduction door of the third design, the owner's choice, fills
+  the whole window by Day and by Night.
+  See INKWELL_HANDOFF_v7p55.txt.
+
+NEW IN 7.54
+-----------
+- Two engines for the writing model, as Ingenium carries them. The
+  proven engine, llama.cpp b12833 (the one 7.53 carries), stays the
+  default and runs the writing model as before. Beside it, a newer
+  engine, llama.cpp b13581, runs only a model the proven one cannot
+  read, such as MiniCPM5 15B brought in with "Import a .gguf file".
+  Inkwell chooses by itself. It never moves a model for want of memory
+  or for a broken file.
+- Both engines are now fixed by their release and checked by their
+  fingerprint when GitHub builds the app. Before, each build took
+  whichever llama.cpp release was newest.
+- The writing model is unchanged. A newer one is offered only after it
+  passes the same measurement as Qwen3 4B Instruct 2507 (Part B).
+  See INKWELL_HANDOFF_v7p54.txt.
+
+NEW IN 7.53
+-----------
+- The sticky notes: four new papers, the wisteria shades the family's
+  notes now share (Hydrangea, Orchid, Lilac grey and Wisteria), each with
+  its own deep night, and the swatches in two rows. Gilt keeps its day
+  shade and turns a champagne taupe by night in place of the old brass.
+- The comma after an opening time phrase before any subject ("One day
+  Penny discovered"); the comma after "and" before an aside a comma
+  already closes; a verb joined by "and" keeping the tense of the verb
+  before it ("went with Ana and give her" to "gave"). Your patterns gives
+  tense its own family.
+- The Mac app: one Inkwell in the Dock (the companion server had shown
+  as a second one since 7.50); the icon is the true 3D wax seal, its
+  face, its thickness and its shadow, at its full size: on macOS 26 the
+  Dock, Applications and the Desktop shortcut show it round, with no
+  grey square; a document opened with Inkwell while it runs no longer
+  freezes it.
+  See INKWELL_HANDOFF_v7p53.txt.
 
 NEW IN 7.52
 -----------
@@ -148,7 +214,7 @@ PART A. INSTALL
    installer; your documents are never on it. From 7.38, Inkwell puts it
    away by itself when you open Inkwell from Applications. To put it away
    by hand: right-click it on the Desktop and choose Eject.
-4. Look for "v7.52" beside the date at the top. If your documents are not
+4. Look for "v7.57" beside the date at the top. If your documents are not
    there: File, Import library, and choose the file from step 1.
 
 
@@ -176,6 +242,11 @@ sandbox).
 Every rewrite, from any engine, is checked: one that drops a citation or a
 number, or adds a name or number your text does not contain, is marked in
 red with exactly what changed, and its button reads "Use anyway".
+
+From 7.54, a model you import that the proven engine cannot read, such
+as MiniCPM5 15B, opens on the newer engine (llama.cpp b13581). Such a
+model has not been measured as an editor here; the checks above still
+mark every rewrite.
 
 
 PART C. YOUR OTHER DEVICES USE THE MAC MINI'S MODEL
