@@ -2,8 +2,9 @@ INKWELL v7.58: HANDOFF NOTES
 ============================
 Date: 1 January 2027. Read INKWELL_HANDOFF_v7p57.txt and the earlier notes for everything before.
 
-7.58 is committed on the branch claude/tender-fermat-3f415n of Inkwell-Mac-Mini, Inkwell-Windows and Inkwell-Android-fire, made from
-7.57 as released (the same page in all four copies).
+7.58 is committed on the branch claude/tender-fermat-3f415n of Inkwell-Mac-Mini, Inwell-Mac-Intel, Inkwell-Windows and
+Inkwell-Android-fire, made from 7.57 as released (the same page in all five copies). The Intel Mac's repository was brought to 7.58
+about twenty minutes after the other three.
 
 WHY 7.58
 --------
