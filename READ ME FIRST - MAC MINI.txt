@@ -3,8 +3,11 @@ Download Inkwell-Mac-AppleSilicon.zip from the release marked the latest, "Inkwe
 opens it by itself, and Inkwell.app is ready to open or to drag onto Applications. Where the steps
 below speak of the .dmg and its disk, take the zip and Inkwell.app instead.
 
-INKWELL 7.57 FOR THE MAC MINI (APPLE SILICON, 16 GB)
+INKWELL 7.58 FOR THE MAC MINI (APPLE SILICON, 16 GB)
 ====================================================
+
+NEW IN 7.58
+Inkwell's icon is a little bigger on the Mac's dock and desktop, the Windows desktop and the Fire tablet's home screen, so it stands as large as the family's other apps; its seal and its colours are as they were.
 
 NEW IN 7.57
 Tabula no longer flashes a pale band at the foot of the page while you type, by Day or by Night; its sheets follow a
@@ -214,7 +217,7 @@ PART A. INSTALL
    installer; your documents are never on it. From 7.38, Inkwell puts it
    away by itself when you open Inkwell from Applications. To put it away
    by hand: right-click it on the Desktop and choose Eject.
-4. Look for "v7.57" beside the date at the top. If your documents are not
+4. Look for "v7.58" beside the date at the top. If your documents are not
    there: File, Import library, and choose the file from step 1.
 
 
